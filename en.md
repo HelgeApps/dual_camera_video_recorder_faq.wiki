@@ -1,0 +1,52 @@
+# Dual Camera Video Recorder FAQ (answers to frequent questions):
+
+### Q: Video Stabilization (EIS, Electronic stabilization) is not available in the app.
+
+**A:** It's not supported by your current selected camera in the app settings (not all cameras support stabilization) or it's restricted by your device manufacture. Manufacturers often restrict its use and it's available only for standard Camera app. You can read more about limitations for other apps here https://stackoverflow.com/a/66234509/7767664
+
+
+### Q: Wide lens camera not available in the app.
+
+**A:** Not all cameras can be used in dual mode. Usually only the first rear camera and be used with any front cameras at the same time. Also access to all cameras can be restricted by your device manufacture, they may not have exposed all cameras to be used by other apps. In such case it will be available only for standard Camera app. Usually all cameras available for any apps on Samsung devices. Xiaomi always restricts access to all cameras. From Android 10+ wide lens camera can not be activated on Pixel devices - read here https://stackoverflow.com/q/59806590/7767664
+
+
+### Q: Battery usage is high, battery drains fast, device becomes hot.
+
+**A:** To save battery you can lower values of some settings or disable them, for example:
+   - set lower video resolution at "Settings/Video Settings/Video resolution" (usually it's 1920x1080 by default, set it 1280x720 or lower)
+   - set lower values of FPS range at "Settings/Video Settings/Max frames per second"
+   - disable audio recording at "Settings/Audio Settings/Audio recording" (uses your device microphone)
+   - record videos with screen turned off or lower brightness of you your device screen at system settings
+
+### Q: Problems with the memory card (microSD) - does not delete files / there are no files on the card, but the memory is full
+
+**О:** The only problem here is in the card itself and the application has nothing to do with it... (for app it doesn't matter where to write video files), it should normally record and write to the memory of phone (the logic is the same as with microSD card). Cards do not last long with constant writing to them.
+Solutions: try to format it, limit the maximum volume for video recording on the card (Settings/Other settings/Max. volume of all videos), do not allow it to fill all the space of the card, otherwise there will be glitches, buy another card, of a higher quality class, a desirable small volume, record to the phone memory instead of an external microSD card.
+
+### Q: 4K/8K resolutions, 60 FPS (frames per second) not available in the app.
+
+**A:** Even if the native camera supports 4k/8k resolutions and 60 FPS but this application may not have them since many phone manufacturers restrict access to them, basically applications from Google Play do not see the maximum camera capabilities and cannot use them
+
+### Q: The camera does not work in the background, after a while the camera in the background turns off, error happens.
+
+**A:** It only depends on your phone, because it's a system error and the application cannot control it in any way. Often such problems happen with Huawei and also with little-known Chinese devices. On Samsung and Pixel it will work without problems in the background, and if your model isn't like this, then the conclusion is obvious - the problem is in the device.
+Possible solutions: add the app to exclusions for optimization/energy battery saving and other background restrictions (if available on your phone) so that the app can run in the background without interruption. Also read about your phone ad https://dontkillmyapp.com/
+
+### Q: Start/stop recording from another application (Tasker, Automate)
+
+**A:** You can start/stop recording from another application by starting the background recording service of the Dual Camera Video Recorder using the `Intent`:
+
+_Action_ - `com.helge.dualcameravideorecorder.START_RECORDING` или `com.helge.dualcameravideorecorder.STOP_RECORDING`,
+
+_Package_ - `com.helge.dualcameravideorecorder`
+
+An example of starting recording with **Automate**:
+
+![Automate start Background Video Recorder recording service](https://github.com/HelgeApps/background_video_recorder_faq/raw/master/Automate_1.png)
+
+An example of starting recording with **Tasker**:
+
+![Tasker start Background Video Recorder recording service](https://github.com/HelgeApps/background_video_recorder_faq/raw/master/Tasker%201_1.png)
+![Tasker start Background Video Recorder service](https://github.com/HelgeApps/background_video_recorder_faq/raw/master/Tasker%202-3_1.png)
+
+p.s. on Android 11 the first start of recording from another application should occur when the screen is unlocked, because in the background you cannot start the service and use the camera right away, you need to make the application visible at least once (new restriction) - if the screen is unlocked, then on the start recording command the application will be opened (it will be visible to you) and recording will start, subsequent commands after that can be executed in the background when device is locked and screen is turned off, if you do not close the service manually. Therefore, it is better that the service constantly available in notifications so that you can execute the start recording command at any time when the screen is locked.
